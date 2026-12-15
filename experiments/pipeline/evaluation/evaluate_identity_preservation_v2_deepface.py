@@ -44,6 +44,7 @@ from experiments.config import (
     SIDE_REF,
     RECOGNITION_THRESHOLD,
     VIDEOS_PER_CATEGORY,
+    TOP_K_AVERAGE,
 )
 from experiments.faceid import cosine_similarity, extract_person_name
 from experiments.faceid.embeddings_deepface import (
@@ -116,6 +117,18 @@ def build_dataset_entries():
             entries.append({
                 "view": "side",
                 "noise_type": "lowlight",
+                "level": level,
+                "video_dir": video_dir,
+                "ref_dir": SIDE_REF,
+            })
+
+    # ── SIDE: gaussian_blur ──
+    for level in ["blurred10", "blurred12", "blurred15"]:
+        video_dir = os.path.join(INPUT_BASE, "side", "gaussian_blur", level)
+        if os.path.isdir(video_dir):
+            entries.append({
+                "view": "side",
+                "noise_type": "gaussian_blur",
                 "level": level,
                 "video_dir": video_dir,
                 "ref_dir": SIDE_REF,

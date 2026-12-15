@@ -111,6 +111,18 @@ def build_dataset_entries():
                 "ref_dir": SIDE_REF,
             })
 
+    # ── SIDE: gaussian_blur ──
+    for level in ["blurred10", "blurred12", "blurred15"]:
+        video_dir = os.path.join(INPUT_BASE, "side", "gaussian_blur", level)
+        if os.path.isdir(video_dir):
+            entries.append({
+                "view": "side",
+                "noise_type": "gaussian_blur",
+                "level": level,
+                "video_dir": video_dir,
+                "ref_dir": SIDE_REF,
+            })
+
     return entries
 
 
