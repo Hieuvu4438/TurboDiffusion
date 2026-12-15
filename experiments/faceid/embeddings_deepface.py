@@ -32,7 +32,10 @@ def _deepface_represent(img, model_name, detector_backend=DEEPFACE_DETECTOR):
             enforce_detection=False,
             detector_backend=detector_backend,
         )
-    except Exception:
+    except Exception as e:
+        import traceback
+        print(f"[DeepFace Error] Failed to represent: {e}")
+        traceback.print_exc()
         return []
 
 
