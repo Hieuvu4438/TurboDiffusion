@@ -34,3 +34,8 @@ zip_output/*.zip
 # CSV manifests holding machine-specific absolute paths (regenerable)
 lfw_*.csv
 *.csv.bak
+
+# Archives, logs, and external checkouts
+*.zip
+*.log
+imaginaire/
